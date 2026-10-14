@@ -1,0 +1,17 @@
+{
+	"name": "@lge/demo",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Synthetic seven-day traffic and evaluation runs pushed through the real gateway pipeline on a virtual clock",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@lge/contracts": "*",
+		"@lge/evals": "*",
+		"@lge/gateway": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"ts-pattern": "5.9.1"
+	}
+}

@@ -1,0 +1,21 @@
+# Runs the gateway and console from the Dockerfile with the simulator upstream.
+# ADMIN_TOKEN comes from .env (create it with `npm run env`).
+services:
+  gateway:
+    build: .
+    image: llm-gateway-evals:0.1.0
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+      UPSTREAM_MODE: ${UPSTREAM_MODE:-simulator}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - gateway-data:/data
+    restart: unless-stopped
+
+volumes:
+  gateway-data:

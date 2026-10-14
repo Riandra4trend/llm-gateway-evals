@@ -1,0 +1,27 @@
+{
+	"name": "cs-reply",
+	"description": "Drafts a short reply to a customer message for the support team to review",
+	"versions": [
+		{
+			"note": "Short and polite",
+			"messages": [
+				{
+					"role": "system",
+					"content": "Anda asisten layanan pelanggan. Jawab dengan sopan, singkat dan jelas."
+				},
+				{ "role": "user", "content": "{{message}}" }
+			]
+		},
+		{
+			"note": "Never asks the customer for identity numbers",
+			"messages": [
+				{
+					"role": "system",
+					"content": "Anda asisten layanan pelanggan. Jawab dengan sopan, singkat dan jelas. Jangan meminta data pribadi seperti NIK, nomor kartu atau kata sandi."
+				},
+				{ "role": "user", "content": "{{message}}" }
+			]
+		}
+	],
+	"labels": { "production": 2 }
+}

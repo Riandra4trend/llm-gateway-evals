@@ -1,0 +1,47 @@
+{
+	"name": "llm-gateway-evals",
+	"version": "0.1.0",
+	"private": true,
+	"description": "OpenAI-compatible model gateway with Rupiah budgets, provider failover and an Indonesian PII guard, plus an evaluation harness that gates prompt and model releases",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"workspaces": [
+		"contracts",
+		"gateway",
+		"evals",
+		"demo",
+		"console",
+		"e2e"
+	],
+	"scripts": {
+		"setup": "npm install && node scripts/generate-env.mjs",
+		"env": "node scripts/generate-env.mjs",
+		"dev:gateway": "tsx watch --env-file-if-exists=.env --disable-warning=ExperimentalWarning gateway/src/server.ts",
+		"dev:console": "npm run dev -w @lge/console",
+		"seed": "tsx --env-file-if-exists=.env --disable-warning=ExperimentalWarning demo/src/seed-cli.ts",
+		"start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning gateway/dist/server.mjs",
+		"demo": "npm run build && npm run seed && npm run start",
+		"evals": "tsx --disable-warning=ExperimentalWarning evals/src/cli.ts",
+		"evals:gate": "tsx --disable-warning=ExperimentalWarning evals/src/cli.ts gate --dataset evals/datasets/ticket-triage.jsonl --baseline ticket-triage@production --candidate ticket-triage@staging --margin 0.02",
+		"lint": "biome check . && node scripts/check-repo-rules.mjs",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"typecheck": "tsc -p tsconfig.json && tsc -p console/tsconfig.json && tsc -p e2e/tsconfig.json",
+		"test": "vitest run --maxWorkers=2",
+		"test:watch": "vitest --maxWorkers=2",
+		"test:e2e": "npm run test -w @lge/e2e",
+		"screenshots": "npm run screenshots -w @lge/e2e",
+		"build": "npm run build -w @lge/console && npm run build -w @lge/gateway && npm run build -w @lge/evals",
+		"ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run evals:gate"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.15",
+		"@types/node": "24.19.2",
+		"esbuild": "0.28.2",
+		"tsx": "4.23.15",
+		"typescript": "5.9.3",
+		"vitest": "4.1.11"
+	}
+}

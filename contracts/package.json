@@ -1,0 +1,14 @@
+{
+	"name": "@lge/contracts",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Domain keys, wire schemas and admin API shapes shared by the gateway, the evaluation harness and the console",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"zod": "4.6.7",
+		"@mobily/ts-belt": "3.13.1"
+	}
+}

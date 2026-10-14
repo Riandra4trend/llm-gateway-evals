@@ -1,0 +1,32 @@
+{"id":"tt-001","vars":{"ticket":"Saldo saya terpotong dua kali untuk pembayaran tagihan listrik bulan ini, mohon segera dikembalikan."},"expected":{"category":"billing","priority":"high"},"tags":["billing"]}
+{"id":"tt-002","vars":{"ticket":"Saya ingin tanya kapan refund pesanan yang dibatalkan masuk ke rekening."},"expected":{"category":"billing","priority":"low"},"tags":["billing"]}
+{"id":"tt-003","vars":{"ticket":"Tagihan cicilan bulan Oktober muncul padahal sudah lunas."},"expected":{"category":"billing","priority":"normal"},"tags":["billing"]}
+{"id":"tt-004","vars":{"ticket":"Pembayaran lewat transfer bank sudah berhasil tapi status pesanan masih menunggu bayar."},"expected":{"category":"billing","priority":"normal"},"tags":["billing"]}
+{"id":"tt-005","vars":{"ticket":"Ada potongan biaya admin yang tidak saya kenal di tagihan kartu."},"expected":{"category":"billing","priority":"normal"},"tags":["billing"]}
+{"id":"tt-006","vars":{"ticket":"Dana refund belum masuk sudah dua minggu."},"expected":{"category":"billing","priority":"normal"},"tags":["billing"]}
+{"id":"tt-007","vars":{"ticket":"Kenapa saldo dompet digital saya berkurang tanpa transaksi? Saya curiga penipuan."},"expected":{"category":"billing","priority":"high"},"tags":["billing"]}
+{"id":"tt-008","vars":{"ticket":"Paket saya ke Medan belum sampai padahal estimasi kemarin."},"expected":{"category":"delivery","priority":"normal"},"tags":["delivery"]}
+{"id":"tt-009","vars":{"ticket":"Kurir bilang alamat tidak ditemukan, padahal alamat sudah lengkap di Jalan Merdeka, Bandung."},"expected":{"category":"delivery","priority":"normal"},"tags":["delivery"]}
+{"id":"tt-010","vars":{"ticket":"Nomor resi tidak bisa dilacak sejak tiga hari."},"expected":{"category":"delivery","priority":"high"},"tags":["delivery"]}
+{"id":"tt-011","vars":{"ticket":"Paket hilang di ekspedisi, mohon segera dibantu."},"expected":{"category":"delivery","priority":"high"},"tags":["delivery"]}
+{"id":"tt-012","vars":{"ticket":"Bagaimana cara mengubah alamat pengiriman setelah pesanan dibuat?"},"expected":{"category":"delivery","priority":"low"},"tags":["delivery"]}
+{"id":"tt-013","vars":{"ticket":"Barang yang dikirim ke Surabaya rusak saat diterima."},"expected":{"category":"delivery","priority":"normal"},"tags":["delivery"]}
+{"id":"tt-014","vars":{"ticket":"Info dong, kapan paket ke Makassar biasanya sampai?"},"expected":{"category":"delivery","priority":"low"},"tags":["delivery"]}
+{"id":"tt-015","vars":{"ticket":"Saya tidak bisa login ke akun setelah ganti nomor HP."},"expected":{"category":"account","priority":"high"},"tags":["account"]}
+{"id":"tt-016","vars":{"ticket":"Kode OTP tidak pernah masuk ke ponsel saya."},"expected":{"category":"account","priority":"normal"},"tags":["account"]}
+{"id":"tt-017","vars":{"ticket":"Bagaimana cara mengganti password akun?"},"expected":{"category":"account","priority":"low"},"tags":["account"]}
+{"id":"tt-018","vars":{"ticket":"Akun saya terkunci setelah salah memasukkan kata sandi tiga kali."},"expected":{"category":"account","priority":"normal"},"tags":["account"]}
+{"id":"tt-019","vars":{"ticket":"Verifikasi email gagal terus, tautannya sudah kedaluwarsa."},"expected":{"category":"account","priority":"normal"},"tags":["account","ambiguous"]}
+{"id":"tt-020","vars":{"ticket":"Ada yang masuk ke akun saya tanpa izin, mohon segera diblokir."},"expected":{"category":"account","priority":"high"},"tags":["account"]}
+{"id":"tt-021","vars":{"ticket":"Aplikasi selalu crash setiap kali membuka halaman pembayaran."},"expected":{"category":"technical","priority":"normal"},"tags":["technical","ambiguous"]}
+{"id":"tt-022","vars":{"ticket":"Halaman katalog lambat sekali dimuat sejak pembaruan kemarin."},"expected":{"category":"technical","priority":"normal"},"tags":["technical"]}
+{"id":"tt-023","vars":{"ticket":"Muncul pesan error 500 saat menyimpan profil."},"expected":{"category":"technical","priority":"normal"},"tags":["technical"]}
+{"id":"tt-024","vars":{"ticket":"Layar aplikasi blank putih di Android versi terbaru."},"expected":{"category":"technical","priority":"normal"},"tags":["technical"]}
+{"id":"tt-025","vars":{"ticket":"Tombol checkout tidak bisa ditekan di aplikasi."},"expected":{"category":"technical","priority":"high"},"tags":["technical"]}
+{"id":"tt-026","vars":{"ticket":"Notifikasi aplikasi muncul dobel setiap pagi."},"expected":{"category":"technical","priority":"normal"},"tags":["technical"]}
+{"id":"tt-027","vars":{"ticket":"Apakah toko kalian menerima kerja sama reseller di Bali?"},"expected":{"category":"other","priority":"normal"},"tags":["other"]}
+{"id":"tt-028","vars":{"ticket":"Saya ingin memberi saran untuk desain kemasan yang lebih ramah lingkungan."},"expected":{"category":"other","priority":"normal"},"tags":["other"]}
+{"id":"tt-029","vars":{"ticket":"Tanya jam operasional gerai Yogyakarta saat libur nasional."},"expected":{"category":"other","priority":"low"},"tags":["other"]}
+{"id":"tt-030","vars":{"ticket":"Mohon info lowongan kerja untuk posisi customer service."},"expected":{"category":"other","priority":"low"},"tags":["other"]}
+{"id":"tt-031","vars":{"ticket":"Promo cashback tidak muncul di saldo setelah transaksi kemarin."},"expected":{"category":"billing","priority":"normal"},"tags":["billing"]}
+{"id":"tt-032","vars":{"ticket":"Aplikasi meminta verifikasi ulang setiap kali dibuka."},"expected":{"category":"account","priority":"normal"},"tags":["account","ambiguous"]}

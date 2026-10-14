@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+	--color-bg: var(--lge-bg);
+	--color-panel: var(--lge-panel);
+	--color-panel-muted: var(--lge-panel-muted);
+	--color-panel-raised: var(--lge-panel-raised);
+	--color-line: var(--lge-border);
+	--color-line-strong: var(--lge-border-strong);
+	--color-ink: var(--lge-text);
+	--color-ink-2: var(--lge-text-secondary);
+	--color-ink-3: var(--lge-text-muted);
+	--color-primary: var(--lge-primary);
+	--color-primary-hover: var(--lge-primary-hover);
+	--color-on-primary: var(--lge-on-primary);
+	--color-accent: var(--lge-accent);
+	--color-accent-hover: var(--lge-accent-hover);
+	--color-accent-soft: var(--lge-accent-soft);
+	--color-accent-ink: var(--lge-accent-text);
+	--color-on-accent: var(--lge-on-accent);
+	--color-pass: var(--lge-pass);
+	--color-pass-ink: var(--lge-pass-text);
+	--color-pass-soft: var(--lge-pass-soft);
+	--color-fail: var(--lge-fail);
+	--color-fail-ink: var(--lge-fail-text);
+	--color-fail-soft: var(--lge-fail-soft);
+	--color-warn: var(--lge-warn);
+	--color-warn-ink: var(--lge-warn-text);
+	--color-warn-soft: var(--lge-warn-soft);
+	--color-mask: var(--lge-mask);
+	--color-on-mask: var(--lge-on-mask);
+	--color-data-1: var(--lge-data-1);
+	--color-data-context: var(--lge-data-context);
+	--color-data-fail: var(--lge-data-fail);
+	--color-data-warn: var(--lge-data-warn);
+	--color-grid: var(--lge-grid);
+	--color-axis: var(--lge-axis);
+	--color-focus: var(--lge-focus);
+	--font-sans: var(--lge-font-sans);
+	--font-mono: var(--lge-font-mono);
+	--radius-sm: var(--lge-radius-sm);
+	--radius-md: var(--lge-radius-md);
+	--radius-lg: var(--lge-radius-lg);
+	--shadow-panel: var(--lge-shadow-panel);
+	--shadow-pop: var(--lge-shadow-pop);
+}
+
+@layer base {
+	html,
+	body {
+		background: var(--lge-bg);
+		color: var(--lge-text);
+		font-family: var(--lge-font-sans);
+		font-size: 14px;
+		line-height: 1.45;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		min-height: 100vh;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--lge-focus);
+		outline-offset: 2px;
+	}
+
+	::selection {
+		background: var(--lge-accent-soft);
+	}
+}
+
+@layer utilities {
+	.tabular {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.hairline {
+		border-color: var(--lge-border);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0ms;
+		animation-duration: 0ms;
+	}
+}

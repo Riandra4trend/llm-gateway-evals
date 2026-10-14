@@ -1,0 +1,101 @@
+/* Operator console design tokens. The same semantic names map to light and dark values. */
+:root {
+	color-scheme: light;
+
+	--lge-graphite: #111827;
+	--lge-slate: #f8fafc;
+	--lge-violet: #6d28d9;
+	--lge-pass: #16a34a;
+	--lge-fail: #dc2626;
+	--lge-warn: #d97706;
+
+	--lge-bg: var(--lge-slate);
+	--lge-panel: #ffffff;
+	--lge-panel-muted: #f1f5f9;
+	--lge-panel-raised: #ffffff;
+	--lge-border: #e2e8f0;
+	--lge-border-strong: #cbd5e1;
+	--lge-text: var(--lge-graphite);
+	--lge-text-secondary: #475569;
+	--lge-text-muted: #64748b;
+
+	--lge-primary: var(--lge-graphite);
+	--lge-primary-hover: #1f2937;
+	--lge-on-primary: #f8fafc;
+	--lge-accent: var(--lge-violet);
+	--lge-accent-hover: #5b21b6;
+	--lge-accent-soft: #ede9fe;
+	--lge-accent-text: #6d28d9;
+	--lge-on-accent: #ffffff;
+
+	--lge-pass-text: #15803d;
+	--lge-pass-soft: #dcfce7;
+	--lge-fail-text: #b91c1c;
+	--lge-fail-soft: #fee2e2;
+	--lge-warn-text: #b45309;
+	--lge-warn-soft: #fef3c7;
+
+	--lge-mask: #e2e8f0;
+	--lge-on-mask: #334155;
+
+	--lge-data-1: #2a78d6;
+	--lge-data-context: #64748b;
+	--lge-data-fail: #dc2626;
+	--lge-data-warn: #d97706;
+	--lge-grid: #e2e8f0;
+	--lge-axis: #cbd5e1;
+
+	--lge-focus: var(--lge-graphite);
+	--lge-overlay: rgba(17, 24, 39, 0.4);
+	--lge-shadow-panel: 0 1px 2px rgba(17, 24, 39, 0.05);
+	--lge-shadow-pop: 0 10px 30px rgba(17, 24, 39, 0.16);
+
+	--lge-radius-sm: 4px;
+	--lge-radius-md: 6px;
+	--lge-radius-lg: 10px;
+
+	--lge-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--lge-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	--lge-bg: var(--lge-graphite);
+	--lge-panel: #1f2937;
+	--lge-panel-muted: #18212f;
+	--lge-panel-raised: #273244;
+	--lge-border: #334155;
+	--lge-border-strong: #475569;
+	--lge-text: var(--lge-slate);
+	--lge-text-secondary: #cbd5e1;
+	--lge-text-muted: #94a3b8;
+
+	--lge-primary: var(--lge-slate);
+	--lge-primary-hover: #e2e8f0;
+	--lge-on-primary: var(--lge-graphite);
+	--lge-accent-hover: #7c3aed;
+	--lge-accent-soft: #2e1065;
+	--lge-accent-text: #c4b5fd;
+
+	--lge-pass-text: #86efac;
+	--lge-pass-soft: #14532d;
+	--lge-fail-text: #fca5a5;
+	--lge-fail-soft: #7f1d1d;
+	--lge-warn-text: #fcd34d;
+	--lge-warn-soft: #78350f;
+
+	--lge-mask: #334155;
+	--lge-on-mask: #e2e8f0;
+
+	--lge-data-1: #3987e5;
+	--lge-data-context: #94a3b8;
+	--lge-data-fail: #ef4444;
+	--lge-grid: #2c3a4e;
+	--lge-axis: #475569;
+
+	--lge-focus: var(--lge-slate);
+	--lge-overlay: rgba(0, 0, 0, 0.55);
+	--lge-shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--lge-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+}

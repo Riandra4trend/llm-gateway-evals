@@ -1,0 +1,13 @@
+export { CLI_COMMAND, parseCliArgs, type TCliArgs } from "./cli/args";
+export { EXIT_CODE, runCli, type TCliIo } from "./cli/run-cli";
+export { loadDataset, parseDataset, type TDataset, type TEvalCase } from "./dataset";
+export { EEvalInput, EVAL_ISSUE } from "./eval-errors";
+export { evaluate, parseReference, type TEvaluateOptions } from "./evaluate";
+export { buildGrader, type TJudge, type TJudgeVerdict } from "./graders";
+export { bootstrapMean, mean } from "./stats/bootstrap";
+export { comparePaired, decideGate } from "./stats/compare";
+export { loadSuite, suitePathFor, type TSuite } from "./suite";
+export { createGatewayTarget } from "./target/gateway-target";
+export { createLocalTarget, DEFAULT_PROMPTS_DIR, LOCAL_BASE_URL } from "./target/local-target";
+export { createApiKey, loadPromptFiles, seedPrompts, type TPromptFile } from "./target/prompt-seed";
+export type { TEvalTarget, TVariantSpec } from "./target/target-types";

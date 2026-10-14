@@ -1,0 +1,27 @@
+{
+	"name": "kb-answer",
+	"description": "Answers a customer question from knowledge base articles of a fictional online store",
+	"versions": [
+		{
+			"note": "Answer from the documents",
+			"messages": [
+				{
+					"role": "system",
+					"content": "[task:kb-answer] Jawab pertanyaan pelanggan berdasarkan dokumen di bawah."
+				},
+				{ "role": "user", "content": "Pertanyaan: {{question}}\n\nDokumen:\n{{documents}}" }
+			]
+		},
+		{
+			"note": "Polite tone and a citation for every fact",
+			"messages": [
+				{
+					"role": "system",
+					"content": "[task:kb-answer] Jawab pertanyaan pelanggan dengan sopan berdasarkan dokumen di bawah. Sertakan sitasi seperti [KB-12] untuk setiap fakta yang Anda pakai."
+				},
+				{ "role": "user", "content": "Pertanyaan: {{question}}\n\nDokumen:\n{{documents}}" }
+			]
+		}
+	],
+	"labels": { "production": 1, "staging": 2 }
+}

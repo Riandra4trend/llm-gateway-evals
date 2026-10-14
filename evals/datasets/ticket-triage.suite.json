@@ -1,0 +1,25 @@
+{
+	"name": "ticket-triage",
+	"description": "Category and priority for Indonesian customer support tickets, returned as JSON",
+	"prompt": "ticket-triage",
+	"model": "chat-default",
+	"minCases": 20,
+	"graders": [
+		{
+			"kind": "json_schema",
+			"weight": 1,
+			"schema": {
+				"type": "object",
+				"required": ["category", "priority", "summary"],
+				"properties": {
+					"category": { "enum": ["billing", "delivery", "account", "technical", "other"] },
+					"priority": { "enum": ["high", "normal", "low"] },
+					"summary": { "type": "string", "minLength": 1 }
+				},
+				"additionalProperties": false
+			}
+		},
+		{ "kind": "exact", "weight": 2, "field": "category", "expectedKey": "category" },
+		{ "kind": "exact", "weight": 1, "field": "priority", "expectedKey": "priority" }
+	]
+}

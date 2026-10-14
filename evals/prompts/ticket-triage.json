@@ -1,0 +1,47 @@
+{
+	"name": "ticket-triage",
+	"description": "Classifies an Indonesian customer support ticket into a category and a priority",
+	"versions": [
+		{
+			"note": "First draft: category only",
+			"messages": [
+				{
+					"role": "system",
+					"content": "[task:ticket-triage] Klasifikasikan tiket pelanggan ke salah satu kategori: billing, delivery, account, technical atau other."
+				},
+				{ "role": "user", "content": "{{ticket}}" }
+			]
+		},
+		{
+			"note": "Adds priority",
+			"messages": [
+				{
+					"role": "system",
+					"content": "[task:ticket-triage] Klasifikasikan tiket pelanggan ke kategori billing, delivery, account, technical atau other, lalu tentukan prioritas high, normal atau low."
+				},
+				{ "role": "user", "content": "{{ticket}}" }
+			]
+		},
+		{
+			"note": "Asks for a JSON answer",
+			"messages": [
+				{
+					"role": "system",
+					"content": "[task:ticket-triage] Klasifikasikan tiket pelanggan ke kategori billing, delivery, account, technical atau other, tentukan prioritas high, normal atau low, dan berikan hasil dalam format JSON dengan kunci category, priority dan summary."
+				},
+				{ "role": "user", "content": "{{ticket}}" }
+			]
+		},
+		{
+			"note": "JSON only, no surrounding prose",
+			"messages": [
+				{
+					"role": "system",
+					"content": "[task:ticket-triage] Klasifikasikan tiket pelanggan ke kategori billing, delivery, account, technical atau other dan tentukan prioritas high, normal atau low. Balas hanya dengan JSON berisi category, priority dan summary, tanpa teks lain."
+				},
+				{ "role": "user", "content": "{{ticket}}" }
+			]
+		}
+	],
+	"labels": { "production": 3, "staging": 4 }
+}

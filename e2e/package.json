@@ -1,0 +1,15 @@
+{
+	"name": "@lge/e2e",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Playwright smoke run against the built gateway and console on seeded synthetic data, which also captures docs/screenshots",
+	"type": "module",
+	"scripts": {
+		"test": "playwright test --project=smoke",
+		"screenshots": "playwright test --project=screenshots"
+	},
+	"devDependencies": {
+		"@mobily/ts-belt": "3.13.1",
+		"@playwright/test": "1.64.0"
+	}
+}

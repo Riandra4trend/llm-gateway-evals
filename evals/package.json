@@ -1,0 +1,21 @@
+{
+	"name": "@lge/evals",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Evaluation harness: JSONL datasets, graders, paired bootstrap comparison and a CLI that fails CI on a regression",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs"
+	},
+	"dependencies": {
+		"@lge/contracts": "*",
+		"@lge/gateway": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"ajv": "8.20.0",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

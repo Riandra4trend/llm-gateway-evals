@@ -1,0 +1,178 @@
+{
+	"providers": [
+		{
+			"id": "openai-sim",
+			"kind": "openai",
+			"baseUrl": "https://openai-sim.invalid/v1",
+			"apiKeyEnv": "OPENAI_API_KEY",
+			"timeoutMs": 20000,
+			"firstTokenTimeoutMs": 6000,
+			"idleTimeoutMs": 8000,
+			"maxRetries": 1
+		},
+		{
+			"id": "anthropic-sim",
+			"kind": "anthropic",
+			"baseUrl": "https://anthropic-sim.invalid/v1",
+			"apiKeyEnv": "ANTHROPIC_API_KEY",
+			"timeoutMs": 30000,
+			"firstTokenTimeoutMs": 8000,
+			"idleTimeoutMs": 8000,
+			"maxRetries": 1
+		},
+		{
+			"id": "gemini-sim",
+			"kind": "gemini",
+			"baseUrl": "https://gemini-sim.invalid/v1beta",
+			"apiKeyEnv": "GEMINI_API_KEY",
+			"timeoutMs": 20000,
+			"firstTokenTimeoutMs": 6000,
+			"idleTimeoutMs": 8000,
+			"maxRetries": 1
+		},
+		{
+			"id": "ollama-sim",
+			"kind": "ollama",
+			"trust": "local",
+			"baseUrl": "http://ollama-sim.invalid:11434",
+			"timeoutMs": 45000,
+			"firstTokenTimeoutMs": 12000,
+			"idleTimeoutMs": 10000,
+			"maxRetries": 0
+		}
+	],
+	"aliases": [
+		{
+			"alias": "chat-default",
+			"description": "General assistant traffic with two hosted fallbacks",
+			"defaultMaxTokens": 512,
+			"maxTokensCap": 2048,
+			"chain": [
+				{
+					"providerId": "openai-sim",
+					"model": "sim-fast"
+				},
+				{
+					"providerId": "anthropic-sim",
+					"model": "sim-balanced"
+				},
+				{
+					"providerId": "gemini-sim",
+					"model": "sim-flash"
+				}
+			]
+		},
+		{
+			"alias": "chat-premium",
+			"description": "Long documents and answers that need the strongest model",
+			"defaultMaxTokens": 1024,
+			"maxTokensCap": 4096,
+			"chain": [
+				{
+					"providerId": "anthropic-sim",
+					"model": "sim-pro"
+				},
+				{
+					"providerId": "openai-sim",
+					"model": "sim-fast"
+				}
+			]
+		},
+		{
+			"alias": "chat-economy",
+			"description": "Bulk tagging and short classification at the lowest price",
+			"defaultMaxTokens": 256,
+			"maxTokensCap": 1024,
+			"chain": [
+				{
+					"providerId": "gemini-sim",
+					"model": "sim-lite"
+				},
+				{
+					"providerId": "ollama-sim",
+					"model": "sim-local-8b"
+				}
+			]
+		},
+		{
+			"alias": "local-private",
+			"description": "Stays on the on-premises model and never falls back to a hosted one",
+			"defaultMaxTokens": 512,
+			"maxTokensCap": 2048,
+			"chain": [
+				{
+					"providerId": "ollama-sim",
+					"model": "sim-local-8b"
+				}
+			]
+		},
+		{
+			"alias": "judge",
+			"description": "Rubric grading for evaluation runs",
+			"defaultMaxTokens": 256,
+			"maxTokensCap": 512,
+			"chain": [
+				{
+					"providerId": "anthropic-sim",
+					"model": "sim-pro"
+				}
+			]
+		}
+	],
+	"prices": [
+		{
+			"providerId": "openai-sim",
+			"model": "sim-fast",
+			"inputIdrPerMTok": 6600,
+			"outputIdrPerMTok": 26400
+		},
+		{
+			"providerId": "anthropic-sim",
+			"model": "sim-balanced",
+			"inputIdrPerMTok": 16500,
+			"outputIdrPerMTok": 82500
+		},
+		{
+			"providerId": "anthropic-sim",
+			"model": "sim-pro",
+			"inputIdrPerMTok": 49500,
+			"outputIdrPerMTok": 247500
+		},
+		{
+			"providerId": "gemini-sim",
+			"model": "sim-flash",
+			"inputIdrPerMTok": 5000,
+			"outputIdrPerMTok": 41000
+		},
+		{
+			"providerId": "gemini-sim",
+			"model": "sim-lite",
+			"inputIdrPerMTok": 1650,
+			"outputIdrPerMTok": 6600
+		},
+		{
+			"providerId": "ollama-sim",
+			"model": "sim-local-8b",
+			"inputIdrPerMTok": 0,
+			"outputIdrPerMTok": 0
+		}
+	],
+	"breaker": {
+		"windowSize": 20,
+		"minimumCalls": 5,
+		"failureRateThreshold": 0.5,
+		"cooldownMs": 30000
+	},
+	"retry": {
+		"baseDelayMs": 250,
+		"maxDelayMs": 2000
+	},
+	"cache": {
+		"ttlMs": 21600000,
+		"maxEntries": 5000
+	},
+	"deadline": {
+		"defaultMs": 30000,
+		"maxMs": 120000
+	}
+}

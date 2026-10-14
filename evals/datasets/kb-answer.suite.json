@@ -1,0 +1,25 @@
+{
+	"name": "kb-answer",
+	"description": "Answers grounded in knowledge base articles of a fictional online store, with citations",
+	"prompt": "kb-answer",
+	"model": "chat-default",
+	"judgeModel": "judge",
+	"minCases": 12,
+	"graders": [
+		{
+			"kind": "citation",
+			"weight": 2,
+			"pattern": "\\[(KB-\\d+)\\]",
+			"requiredKey": "citations",
+			"allowedKey": "allowed"
+		},
+		{ "kind": "regex", "weight": 1, "pattern": "^Terima kasih", "flags": "i" },
+		{
+			"kind": "llm_judge",
+			"weight": 2,
+			"rubric": "Jawaban benar menurut dokumen, menjawab pertanyaan secara langsung, menyertakan sumber, dan panjangnya wajar.",
+			"questionVar": "question",
+			"passScore": 4
+		}
+	]
+}
